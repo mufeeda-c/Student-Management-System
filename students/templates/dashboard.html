@@ -1,11 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <!-- bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
-<body>
-    <h5>dashboar</h5>
+
+<body class="bg-body-secondary">
+    <div class="row vh-100">
+        <div class="col-2 " style="background-color: rgb(3, 3, 36); ">
+            <h4 class="text-center pt-4 text-white ">StudentMS</h4>
+            <hr class="text-white w-full">
+            <div class="d-grid gap-2 ps-2 ms-1">
+                <a class="text-decoration-none" href="{% url 'dashboard' %}">
+                    <button style="width: 14rem;" class="btn btn-secondary p-3 text-start ps-4"
+                        type="button">Dashboard</button>
+                </a>
+                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Students</button>
+                <a class="text-decoration-none" href="{% url 'addStudent' %}">
+
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Add Student</button>
+                </a>
+                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Courses</button>
+                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Teachers</button>
+                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Logout</button>
+            </div>
+        </div>
+        <div class="col-9 p-5 ">
+            <h3>Dashboard</h3>
+            <div class="row p-3 d-flex justify-content-between">
+                <div class="card border-primary bg-primary-subtle mb-3" style="max-width: 15rem;">
+                    <div class="card-body pb-0 ">
+                        <h4>{{length}}</h4>
+                        <h5 class="card-title text-secondary">Total Students</h5>
+                    </div>
+                    <hr>
+                    <div class="pt-0 p-3">
+                        <a href="" class="text-primary text-decoration-none">View Details</a>
+                    </div>
+
+                </div>
+                <div class="card border-success bg-success-subtle mb-3" style="max-width: 15rem;">
+                    <div class="card-body pb-0 ">
+                        <h4>{{activestudents}}</h4>
+                        <h5 class="card-title text-secondary">Active Students</h5>
+                    </div>
+                    <hr>
+                    <div class="pt-0 p-3">
+                        <a href="" class="text-success text-decoration-none">View Details</a>
+                    </div>
+
+                </div>
+                <div class="card border-dark bg-dark-subtle mb-3" style="max-width: 15rem;">
+                    <div class="card-body pb-0 ">
+                        <h4>120</h4>
+                        <h5 class="card-title text-secondary">Teachers</h5>
+                    </div>
+                    <hr>
+                    <div class="pt-0 p-3">
+                        <a href="" class="text-dark text-decoration-none">View Details</a>
+                    </div>
+
+                </div>
+                <div class="card border-warning bg-warning-subtle mb-3" style="max-width: 15rem;">
+                    <div class="card-body pb-0 ">
+                        <h4>{{totalcourse}}</h4>
+                        <h5 class="card-title text-secondary">Courses</h5>
+                    </div>
+                    <hr>
+                    <div class="pt-0 p-3">
+                        <a href="" class="text-warning text-decoration-none">View Details</a>
+                    </div>
+
+                </div>
+
+
+            </div>
+            <div class="row pt-5">
+                <div class="d-flex justify-content-between">
+                    <h4>Recent Students</h4>
+                    <button class="btn bg-secondary text-white  " type="button">View All</button>
+                </div>
+                {% if students %}
+
+                <table class="m-3 table table-secondary border rounded-1 table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="ps-5">ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Course</th>
+                            <th scope="col">Age</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in students %}
+                        {% if forloop.counter <= 5 %} <tr>
+                            <th scope="row" class="ps-5">{{i.id}}</th>
+                            <td>{{i.name}}</td>
+                            <td>{{i.email}}</td>
+                            <td>{{i.course}}</td>
+                            <td>{{i.age}}</td>
+                            {%if i.is_active %}
+                            <td class="text-success">Active</td>
+                            {% else %}
+                            <td class="text-danger">Inactive</td>
+                            {% endif %}
+
+                            <td>
+                                <button type="button" class="btn btn-outline-success">view</button>
+                                <button type="button" class="btn btn-outline-warning">Edit</button>
+                                <button type="button" class="btn btn-outline-danger">Delete</button>
+                            </td>
+                            </tr>
+                            {% endif %}
+                            {% endfor %}
+                </table>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
 </body>
+
 </html>

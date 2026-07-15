@@ -9,12 +9,17 @@ def user_register(request):
         username=request.POST["username"]
         password=request.POST["password"]
         email=request.POST["email"]
+        
+        if User.objects.filter(email=email).exists():
+            return render(request, "register.html", {
+                "error": "Email already registered."
+            })
         user=User.objects.create_user(
             username=username,
             email=email,
             password=password
         )
-        return redirect("login")
+        return redirect("dashboard")    
     return render(request,"register.html")
 
 def user_login(request):
