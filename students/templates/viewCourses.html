@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-body-secondary">
+    <div class="row vh-100">
+        <div class="col-2 " style="background-color: rgb(3, 3, 36); ">
+            <h4 class="text-center pt-4 text-white ">StudentMS</h4>
+            <hr class="text-white w-full">
+            <div class="d-grid gap-2 ps-2 ms-1">
+                <a class="text-decoration-none" href="{% url 'dashboard' %}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Dashboard</button>
+                </a>
+                <a class="text-decoration-none" href="{% url 'viewStudents' %}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Students</button>
+                </a>
+                <a class="text-decoration-none" href="{% url 'addStudent' %}">
+
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Add
+                        Student</button>
+                </a>
+                <a class="text-decoration-none" href="{% url 'viewCourses' %}">
+                    <button style="width: 14rem;" class="btn btn-secondary p-3 text-start ps-4"
+                        type="button">Courses</button>
+                </a>
+                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Teachers</button>
+                <a class="text-decoration-none" href="{%url 'logout'%}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Logout</button>
+                </a>
+            </div>
+        </div>
+        <div class="col-9 p-5 ">
+            <h3>Courses</h3>
+            <div class="row pt-5">
+                {% if courses %}
+                {% for i in courses %}
+                <h1>{{i}}</h1>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

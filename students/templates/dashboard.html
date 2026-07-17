@@ -23,14 +23,22 @@
                     <button style="width: 14rem;" class="btn btn-secondary p-3 text-start ps-4"
                         type="button">Dashboard</button>
                 </a>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Students</button>
+                <a class="text-decoration-none" href="{% url 'viewStudents' %}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Students</button>
+                </a>
                 <a class="text-decoration-none" href="{% url 'addStudent' %}">
 
-                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Add Student</button>
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Add
+                        Student</button>
                 </a>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Courses</button>
+                <a class="text-decoration-none" href="{% url 'viewCourses' %}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Courses</button>
+                </a>
                 <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Teachers</button>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Logout</button>
+                <a class="text-decoration-none" href="{%url 'logout'%}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Logout</button>
+                </a>
             </div>
         </div>
         <div class="col-9 p-5 ">
@@ -43,7 +51,7 @@
                     </div>
                     <hr>
                     <div class="pt-0 p-3">
-                        <a href="" class="text-primary text-decoration-none">View Details</a>
+                        <a href="{% url 'viewStudents' %}" class="text-primary text-decoration-none">View Details</a>
                     </div>
 
                 </div>
@@ -54,7 +62,7 @@
                     </div>
                     <hr>
                     <div class="pt-0 p-3">
-                        <a href="" class="text-success text-decoration-none">View Details</a>
+                        <a href="{% url 'activeStudents' %}" class="text-success text-decoration-none">View Details</a>
                     </div>
 
                 </div>
@@ -76,7 +84,7 @@
                     </div>
                     <hr>
                     <div class="pt-0 p-3">
-                        <a href="" class="text-warning text-decoration-none">View Details</a>
+                        <a href="{% url 'viewCourses' %}" class="text-warning text-decoration-none">View Details</a>
                     </div>
 
                 </div>
@@ -86,7 +94,9 @@
             <div class="row pt-5">
                 <div class="d-flex justify-content-between">
                     <h4>Recent Students</h4>
-                    <button class="btn bg-secondary text-white  " type="button">View All</button>
+                    <a href="{% url 'viewStudents' %}" class="text-decoration-none">
+                        <button class="btn bg-secondary text-white  " type="button">View All</button>
+                    </a>
                 </div>
                 {% if students %}
 
@@ -117,9 +127,15 @@
                             {% endif %}
 
                             <td>
-                                <button type="button" class="btn btn-outline-success">view</button>
-                                <button type="button" class="btn btn-outline-warning">Edit</button>
-                                <button type="button" class="btn btn-outline-danger">Delete</button>
+                                <a href="{% url 'viewStudent' i.id %}" class="text-decoration-none">
+                                    <button type="button" class="btn btn-outline-success">view</button>
+                                </a>
+                                <a href="{% url 'editStudent' i.id %}" class="text-decoration-none">
+                                    <button type="button" class="btn btn-outline-warning">Edit</button>
+                                </a>
+                                <a href="{% url 'deleteStudent' i.id %}" class="text-decoration-none">
+                                    <button type="button" class="btn btn-outline-danger">Delete</button>
+                                </a>
                             </td>
                             </tr>
                             {% endif %}

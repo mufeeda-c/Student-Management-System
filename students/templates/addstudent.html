@@ -20,74 +20,80 @@
             <hr class="text-white w-full">
             <div class="d-grid gap-2 ps-2 ms-1">
                 <a class="text-decoration-none" href="{% url 'dashboard' %}">
-                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Dashboard</button>
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Dashboard</button>
                 </a>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Students</button>
+                <a class="text-decoration-none" href="{% url 'viewStudents' %}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Students</button>
+                </a>
                 <a class="text-decoration-none" href="{% url 'addStudent' %}">
-                    <button style="width: 14rem;" class="btn btn-secondary p-3 text-start ps-4"
-                        type="button">
-                    Add Student</button>
+
+                    <button style="width: 14rem;" class="btn btn-secondary p-3 text-start ps-4" type="button">Add
+                        Student</button>
                 </a>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Courses</button>
+                <a class="text-decoration-none" href="{% url 'viewCourses' %}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Courses</button>
+                </a>
                 <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Teachers</button>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Logout</button>
+                <a class="text-decoration-none" href="{%url 'logout'%}">
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Logout</button>
+                </a>
             </div>
         </div>
         <div class="col-9 p-5 ">
             <h3>Add Student</h3>
-    <form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
 
-    <div class="input-group">
-        <label>Full Name</label>
-        {{ form.name }}
-    </div>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    {{ form.name }}
+                </div>
 
-    <div class="input-group">
-        <label>Age</label>
-        {{ form.age }}
-    </div>
-    <div class="input-group">
-        <label for="course">  
-            Course
-        </label>
-        {{form.course}}
-    </div>
+                <div class="input-group">
+                    <label>Age</label>
+                    {{ form.age }}
+                </div>
+                <div class="input-group">
+                    <label for="course">
+                        Course
+                    </label>
+                    {{form.course}}
+                </div>
 
-    <div class="input-group">
-        <label>Email</label>
-        {{ form.email }}
-    </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    {{ form.email }}
+                </div>
 
-    <div class="input-group">
-        <label>Phone</label>
-        {{ form.phone }}
-    </div>
+                <div class="input-group">
+                    <label>Phone</label>
+                    {{ form.phone }}
+                </div>
 
-    <div class="input-group">
-        <label>Address</label>
-        {{ form.address }}
-    </div>
+                <div class="input-group">
+                    <label>Address</label>
+                    {{ form.address }}
+                </div>
 
-    <div class="input-group">
-        <label>Student Photo</label>
-        {{ form.photo }}
-    </div>
+                <div class="input-group">
+                    <label>Student Photo</label>
+                    {{ form.photo }}
+                </div>
 
-    <div class="input-group">
-        <label>
-            {{ form.is_active }}
-            Active Student
-        </label>
-    </div>
+                <div class="input-group">
+                    <label>
+                        {{ form.is_active }}
+                        Active Student
+                    </label>
+                </div>
 
-    <button type="submit">Add Student</button>
-</form>
+                <button type="submit">Add Student</button>
+            </form>
         </div>
 
     </div>
 </body>
 
 </html>
-
-
