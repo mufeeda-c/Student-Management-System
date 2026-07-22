@@ -7,7 +7,7 @@ class Students(models.Model):
     email=models.EmailField()
     phone=models.IntegerField()
     address=models.TextField()
-    course=models.TextField(default='mern')
+    course=models.TextField()
     photo = models.ImageField(upload_to='profiles/', blank=True, null=True)
     is_active = models.BooleanField(default=True)
 

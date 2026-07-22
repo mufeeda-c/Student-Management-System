@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <!-- font-awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
@@ -33,18 +37,19 @@
                         Student</button>
                 </a>
                 <a class="text-decoration-none" href="{% url 'viewCourses' %}">
-                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Courses</button>
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Courses</button>
                 </a>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Teachers</button>
                 <a class="text-decoration-none" href="{%url 'logout'%}">
-                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Logout</button>
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Logout</button>
                 </a>
             </div>
         </div>
         <div class="col-9 p-5 ">
             <h3>Students</h3>
             <div class="row pt-5">
-                
+
                 {% if students %}
 
                 <table class="m-3 table table-secondary border rounded-1 table-hover">
@@ -61,24 +66,30 @@
                     </thead>
                     <tbody>
                         {% for i in students %}
-                            <th scope="row" class="ps-5">{{i.id}}</th>
-                            <td>{{i.name}}</td>
-                            <td>{{i.email}}</td>
-                            <td>{{i.course}}</td>
-                            <td>{{i.age}}</td>
-                            {%if i.is_active %}
-                            <td class="text-success">Active</td>
-                            {% else %}
-                            <td class="text-danger">Inactive</td>
-                            {% endif %}
+                        <th scope="row" class="ps-5">{{i.id}}</th>
+                        <td>{{i.name}}</td>
+                        <td>{{i.email}}</td>
+                        <td>{{i.course}}</td>
+                        <td>{{i.age}}</td>
+                        {%if i.is_active %}
+                        <td class="text-success">Active</td>
+                        {% else %}
+                        <td class="text-danger">Inactive</td>
+                        {% endif %}
 
-                            <td>
-                                <button type="button" class="btn btn-outline-success">view</button>
-                                <button type="button" class="btn btn-outline-warning">Edit</button>
-                                <button type="button" class="btn btn-outline-danger">Delete</button>
-                            </td>
-                            </tr>
-                            {% endfor %}
+                        <td>
+                            <a href="{% url 'viewStudent' i.id %}" class="text-decoration-none">
+                                <i class="fa-solid fa-eye " style="color: green"></i>
+                            </a>
+                            <a href="{% url 'editStudent' i.id %}" class="text-decoration-none">
+                                <i class="fa-solid fa-edit " style="color: rgb(244, 189, 26);"></i>
+                            </a>
+                            <a href="{% url 'deleteStudent' i.id %}" class="text-decoration-none">
+                                <i class="fa-solid fa-trash " style="color: red"></i>
+                            </a>
+                        </td>
+                        </tr>
+                        {% endfor %}
                 </table>
                 {% endif %}
             </div>

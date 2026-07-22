@@ -36,7 +36,6 @@
                     <button style="width: 14rem;" class="btn btn-secondary p-3 text-start ps-4"
                         type="button">Courses</button>
                 </a>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Teachers</button>
                 <a class="text-decoration-none" href="{%url 'logout'%}">
                     <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
                         type="button">Logout</button>
@@ -48,7 +47,7 @@
             <div class="row pt-5">
                 {% if courses %}
                 {% for i in courses %}
-                <h1>{{i}}</h1>
+                <h5>{{i}}</h5>
                 {% endfor %}
                 {% endif %}
             </div>

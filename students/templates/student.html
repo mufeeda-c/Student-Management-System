@@ -24,7 +24,7 @@
                         type="button">Dashboard</button>
                 </a>
                 <a class="text-decoration-none" href="{% url 'viewStudents' %}">
-                    <button style="width: 14rem;" class="btn bg-secondary p-3 text-start ps-4"
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
                         type="button">Students</button>
                 </a>
                 <a class="text-decoration-none" href="{% url 'addStudent' %}">
@@ -33,24 +33,38 @@
                         Student</button>
                 </a>
                 <a class="text-decoration-none" href="{% url 'viewCourses' %}">
-                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Courses</button>
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Courses</button>
                 </a>
-                <button class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Teachers</button>
                 <a class="text-decoration-none" href="{%url 'logout'%}">
-                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4" type="button">Logout</button>
+                    <button style="width: 14rem;" class="btn bg-secondary-subtle p-3 text-start ps-4"
+                        type="button">Logout</button>
                 </a>
             </div>
         </div>
         <div class="col-9 p-5 ">
-            <h3>View Student</h3>
-            <div class="row pt-5">
-                
-                {% if student %}
-                    {{student.name}}
-                    {{student.email}}
+            {% if student %}
+            <h3>{{student.name}}</h3>
+            <div class="row pt-5 ps-3 ">
 
+                {% if student.photo %}
+                <img src="{{ student.photo.url }}" alt="img"  style="height: 200px; width: 180px; margin-bottom: 30px;">
+                {% else %}
+                <p>No photo uploaded.</p>
+                {% endif %}
+                <!-- <img src="../../media/profiles/Screenshot_2024-01-22_224427.png" alt="Image"> -->
+                <p>{{student.email}}</p>
+                <p>{{student.age}}</p>
+                <p>{{student.course}}</p>
+                <p>{{student.phone}}</p>
+                <p>{{student.address}}</p>
+                {% if student.is_active %}
+                <p>Active</p>
+                {% else %}
+                <p>Inactive</p>
                 {% endif %}
             </div>
+            {% endif %}
         </div>
 
     </div>

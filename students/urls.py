@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import student_dashboard,add_Student,view_students,view_courses,view_student,edit_student,delete_student,active_student
+from .views import inactive_student,student_dashboard,add_Student,view_students,view_courses,view_student,edit_student,delete_student,active_student
 
 urlpatterns = [
     path('/dashboard', student_dashboard, name="dashboard"),
@@ -9,6 +9,6 @@ urlpatterns = [
     path('/viewStudent/<int:id>/',view_student,name="viewStudent"),
     path('/editStudent/<int:id>/',edit_student,name="editStudent"),
     path('/deleteStudent/<int:id>/',delete_student,name="deleteStudent"),
-    path('/activeStudents/',active_student,name="activeStudents")
-
+    path('/activeStudents/',active_student,name="activeStudents"),
+    path('/inactiveStudents/',inactive_student,name="inactiveStudents")
 ]
